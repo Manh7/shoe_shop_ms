@@ -1,0 +1,29 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /user
+
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: "jdbc:mysql://localhost:3306/user_service"
+    driverClassName: "com.mysql.cj.jdbc.Driver"
+    username: root
+    password: 1234567
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+jwt:
+  signerKey: "1TjXchw5FloESb63Kc+DFhTARvpWL4jUGCwfGWxuG5SIf/1y/LgJxHnMqaF6A/ij"
+  valid-duration: 3600
+  refreshable-duration: 36000 # in seconds
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    prefer-ip-address: true

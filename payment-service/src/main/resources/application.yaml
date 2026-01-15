@@ -1,0 +1,33 @@
+server:
+  port: 8083
+  servlet:
+    context-path: /payment
+
+spring:
+  application:
+    name: payment-service
+  datasource:
+    url: "jdbc:mysql://localhost:3306/payment_service"
+    driverClassName: "com.mysql.cj.jdbc.Driver"
+    username: root
+    password: 1234567
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    prefer-ip-address: true
+
+
+vnpay:
+  tmn-code: JGV9MSIF
+  hash-secret: E9QLQ1W7KCLQKQLE5522R5JNRR7WIV8I
+  pay-url: https://sandbox.vnpayment.vn/paymentv2/vpcpay.html
+  return-url: http://localhost:8083/payment/payments/return
+  ipn-url: http://localhost:8083/payment/payments/ipn
